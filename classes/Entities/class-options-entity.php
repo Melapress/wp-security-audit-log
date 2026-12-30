@@ -79,7 +79,7 @@ if ( ! class_exists( '\WSAL\Entities\Options_Entity' ) ) {
 		}
 
 		/**
-		 * Returns the the table name
+		 * Returns the table name on the main site (independent of current blog context)
 		 * The method from the abstract class is not used because that table must be in the local database, so we just need to user WP_DB.
 		 *
 		 * @param \WPDB $connection - \WPDB connection to be used for name extraction. Not in use here just for compatibility with the parent class.
@@ -89,7 +89,9 @@ if ( ! class_exists( '\WSAL\Entities\Options_Entity' ) ) {
 		public static function get_table_name( $connection = null ): string {
 			global $wpdb;
 
-			return $wpdb->prefix . static::$table;
+			$prefix = \is_multisite() ? $wpdb->get_blog_prefix( \get_main_site_id() ) : $wpdb->prefix;
+
+			return $prefix . static::$table;
 		}
 	}
 }
