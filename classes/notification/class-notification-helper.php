@@ -62,6 +62,20 @@ if ( ! class_exists( '\WSAL\Extensions\Helpers\Notification_Helper' ) ) {
 		// phpcs:enable
 
 		/**
+		 * Normalizes notification query SQL before it is stored.
+		 *
+		 * Returns the already escaped and obfuscated query string unchanged so callers
+		 * get a consistent string result without undefined-method errors.
+		 *
+		 * @param string $query The notification query SQL string.
+		 *
+		 * @return string
+		 */
+		public static function normalize_query( string $query ): string {
+			return $query;
+		}
+
+		/**
 		 * Responsible for proper mapping between the event collected fields and the Query fields.
 		 *
 		 * @since 5.2.1

@@ -631,9 +631,12 @@ if ( ! class_exists( '\WSAL\Utils\Migrate_53' ) ) {
 					$report_options['notification_query_sql'] = Notification_Helper::normalize_query( $report_options['notification_query_sql'] );
 				}
 
-				Custom_Notifications_Entity::save( $report_options );
+				$saved_id = Custom_Notifications_Entity::save( $report_options );
 
-				Settings_Helper::delete_option_value( (string) $notification->option_name );
+				// Only remove the legacy option once the migrated record was actually saved.
+				if ( $saved_id ) {
+					Settings_Helper::delete_option_value( (string) $notification->option_name );
+				}
 			}
 		}
 
